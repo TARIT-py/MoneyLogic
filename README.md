@@ -2,11 +2,11 @@
 
 A B.Tech CSE project for Case Study 46 of AI Tools & Prompt Engineering. The application uses fictional data to help students and young professionals understand expenses, savings, and monthly budgets.
 
-## MoneyLogic Live Demo
+## MoneyLogic Live Demonstration
 
-**[Open the MoneyLogic Demo](https://tarit-py.github.io/MoneyLogic/)**
+**[Open the local MoneyLogic dashboard](http://127.0.0.1:3000/)**
 
-Explore two fictional profiles, their transactions and budgets, and a printable monthly report. The static demo runs in your browser using sample data.
+Use the full application to enter or import transactions and view Gemini analysis. The link opens the dashboard on your computer while its local server is running. See [local setup instructions](#run-the-complete-application-locally).
 
 ## Milestone 5
 
