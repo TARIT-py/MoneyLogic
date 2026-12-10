@@ -2,6 +2,12 @@
 
 A B.Tech CSE project for Case Study 46 of AI Tools & Prompt Engineering. The application uses fictional data to help students and young professionals understand expenses, savings, and monthly budgets.
 
+## MoneyLogic Live Demo
+
+**[Open the MoneyLogic Demo](https://tarit-py.github.io/MoneyLogic/)**
+
+Explore two fictional profiles, their transactions and budgets, and a printable monthly report. The static demo runs in your browser using sample data.
+
 ## Milestone 5
 
 The financial overview reads monthly income, consumption expenses, savings transfers, and remaining spendable balance from SQLite. The expense chart shows category totals and their share of consumption. Use the month picker or its arrow buttons to change the dashboard and recent activity. The full transaction table retains its own filters.
@@ -20,7 +26,7 @@ The transaction workspace supports adding, editing, deleting, filtering, searchi
 - Google Gen AI SDK for optional server-side Gemini requests
 - A modern browser
 
-## Install and run
+## Run the complete application locally
 
 From the project folder, run:
 
