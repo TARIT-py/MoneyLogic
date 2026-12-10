@@ -1,0 +1,13 @@
+transaction_date,description,amount,transaction_type,category,notes
+2026-10-01,College allowance,14000,income,Other,Fictional student profile
+2026-10-02,College fees,5800,expense,Education,Fictional student profile
+2026-10-04,Textbooks,1200,expense,Education,Fictional student profile
+2026-10-07,Bus pass,700,expense,Travel,Fictional student profile
+2026-10-08,Grocery,950,expense,Food,Fictional student profile
+2026-10-09,Monthly savings transfer,500,savings_transfer,Savings,Fictional student profile
+2026-11-01,Monthly salary,45000,income,Other,Fictional young-professional profile
+2026-11-02,Uber rides,2400,expense,Travel,Fictional young-professional profile
+2026-11-04,Restaurant meals,4100,expense,Food,Fictional young-professional profile
+2026-11-07,Clothing,1700,expense,Shopping,Fictional young-professional profile
+2026-11-09,Gaming subscription,600,expense,Entertainment,Fictional young-professional profile
+2026-11-10,Monthly savings transfer,8000,savings_transfer,Savings,Fictional young-professional profile

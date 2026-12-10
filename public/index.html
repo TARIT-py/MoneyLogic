@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Overview | Financial Literacy Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to overview</a>
+
+  <aside class="sidebar">
+    <div class="brand-row">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><strong>Financial Literacy</strong><small>Budget Planning Assistant</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="workspace-nav" hidden>Menu</button>
+    </div>
+
+    <nav id="workspace-nav" aria-label="Workspace">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-link" href="#overview" aria-current="location"><span aria-hidden="true">▦</span>Overview</a>
+      <a class="nav-link" href="#transactions"><span aria-hidden="true">⇄</span>Transactions</a>
+      <a class="nav-link" href="#budget"><span aria-hidden="true">◫</span>Budget Planning</a>
+      <a class="nav-link" href="#insights"><span aria-hidden="true">✧</span>AI Financial Assistant</a>
+      <a class="nav-link" href="#reports"><span aria-hidden="true">▤</span>Monthly Reports</a>
+      <button class="nav-link" type="button" data-dialog="settings-dialog"><span aria-hidden="true">⚙</span>Settings</button>
+    </nav>
+
+    <p class="sidebar-note"><span class="sidebar-note-icon" aria-hidden="true">i</span><span><strong>Academic workspace</strong><small>AI Tools &amp; Prompt Engineering</small></span></p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <p class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong id="location">Overview</strong></p>
+      <p class="connection" id="connection" role="status"><span class="status-dot" aria-hidden="true"></span><span id="connection-text">Checking connection</span></p>
+    </header>
+
+    <main class="dashboard" id="overview" tabindex="-1">
+      <div class="intro overview-heading">
+        <div>
+          <h1>Financial overview</h1>
+          <p>Track monthly income, expenses, savings, and budgets in one place.</p>
+        </div>
+        <div class="month-controls" aria-label="Dashboard month">
+          <button class="button" type="button" id="previous-month" aria-label="Previous month">‹</button>
+          <label for="dashboard-month">Month</label>
+          <input id="dashboard-month" type="month" min="0001-01" max="9999-12" placeholder="YYYY-MM">
+          <button class="button" type="button" id="next-month" aria-label="Next month">›</button>
+        </div>
+      </div>
+
+      <div class="demo-notice">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Demonstration workspace</strong><span>Use fictional transactions only.</span></p>
+      </div>
+
+      <p class="feedback" id="dashboard-status" role="status" hidden></p>
+      <div class="feedback month-review" id="month-review" hidden>
+        <p id="review-message"></p>
+        <a href="#transactions" id="review-month">Review this month’s transactions</a>
+      </div>
+
+      <section class="metrics" aria-label="Monthly summary">
+        <article class="card metric">
+          <div class="metric-head"><h2>Monthly income</h2><span class="metric-icon income-icon" aria-hidden="true">↙</span></div>
+          <p class="metric-value" id="monthly-income">—</p>
+          <p class="metric-caption" id="income-caption"></p>
+        </article>
+        <article class="card metric">
+          <div class="metric-head"><h2>Total expenses</h2><span class="metric-icon expense-icon" aria-hidden="true">↗</span></div>
+          <p class="metric-value" id="monthly-expenses">—</p>
+          <p class="metric-caption" id="expense-caption"></p>
+        </article>
+        <article class="card metric">
+          <div class="metric-head"><h2>Savings transfers</h2><span class="metric-icon savings-icon" aria-hidden="true">◇</span></div>
+          <p class="metric-value" id="monthly-savings">—</p>
+          <p class="metric-caption" id="savings-caption"></p>
+        </article>
+        <article class="card metric">
+          <div class="metric-head"><h2>Remaining spendable balance</h2><span class="metric-icon balance-icon" aria-hidden="true">◫</span></div>
+          <p class="metric-value" id="monthly-balance">—</p>
+          <p class="metric-caption" id="balance-caption"></p>
+        </article>
+      </section>
+
+      <div class="detail-grid">
+        <section class="card panel expense-panel" aria-labelledby="expense-heading">
+          <header class="panel-header">
+            <h2 id="expense-heading">Expense breakdown</h2>
+            <p>Monthly spending by category</p>
+          </header>
+          <div class="expense-empty" id="expense-empty" hidden>
+            <div class="empty-chart" aria-hidden="true"><span>—</span></div>
+            <p class="panel-note" id="expense-empty-text"></p>
+          </div>
+          <ul class="spending-chart" id="expense-chart" aria-label="Expenditure by category" hidden></ul>
+        </section>
+
+        <section class="card panel" aria-labelledby="budget-heading">
+          <header class="panel-header">
+            <h2 id="budget-heading">Budget overview</h2>
+            <p id="budget-overview-caption">Planned allocations and actual spending</p>
+          </header>
+          <dl class="budget-glance" id="budget-glance" hidden>
+            <div><dt>Total planned</dt><dd id="total-planned"></dd></div>
+            <div><dt>Actual in allocated categories</dt><dd id="allocated-actual"></dd></div>
+            <div><dt>Unbudgeted spending</dt><dd id="unbudgeted-actual"></dd></div>
+          </dl>
+          <ul class="month-observations" id="month-observations" hidden></ul>
+          <a class="button dashboard-link" href="#budget">Manage allocations</a>
+        </section>
+
+        <section class="card panel" aria-labelledby="recent-heading">
+          <header class="panel-header">
+            <h2 id="recent-heading">Recent transactions</h2>
+            <p>Latest activity for the selected month</p>
+          </header>
+          <table class="transaction-preview" aria-label="Recent transactions">
+            <thead><tr><th scope="col">Description</th><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="recent-rows"><tr><td colspan="4">Loading transactions…</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="card panel insights-panel" id="insights" aria-labelledby="insights-heading" tabindex="-1">
+          <header class="panel-header">
+            <h2 id="insights-heading">AI Financial Assistant</h2>
+            <p>Ask Gemini about your fictional records or a financial concept.</p>
+          </header>
+          <div class="assistant-context">
+            <p id="assistant-month"></p>
+            <label for="assistant-profile">Profile
+              <select id="assistant-profile"><option value="student">Student</option><option value="young_professional">Young Professional</option></select>
+            </label>
+          </div>
+          <p class="feedback" id="assistant-config" role="status" hidden></p>
+          <div class="assistant-suggestions" aria-label="Suggested questions">
+            <button class="row-button" type="button" data-ai-mode="budget" data-ai-question="Which categories are exceeding my budget?">Budget overruns</button>
+            <button class="row-button" type="button" data-ai-mode="question" data-ai-question="What can I do to improve my savings habits?">Savings habits</button>
+            <button class="row-button" type="button" data-ai-mode="explain" data-ai-question="Explain the difference between savings transfers and remaining spendable balance.">Savings vs. balance</button>
+          </div>
+          <div class="assistant-log" id="assistant-log" role="log" aria-label="Assistant conversation" aria-live="polite" hidden></div>
+          <p class="feedback" id="assistant-feedback" role="status" hidden></p>
+          <form class="assistant-form" id="assistant-form">
+            <label for="assistant-question">Your question</label>
+            <textarea id="assistant-question" name="question" rows="2" placeholder="Where am I spending the most this month?" maxlength="500" required></textarea>
+            <div class="toolbar">
+              <button class="button primary" id="assistant-send" type="submit">Ask Gemini</button>
+              <button class="button" id="assistant-refresh" type="button">Fresh monthly analysis</button>
+              <button class="button" id="assistant-retry" type="button" hidden>Retry</button>
+            </div>
+          </form>
+          <p class="panel-note">For financial education. Use fictional data and leave out personal details and credentials.</p>
+        </section>
+      </div>
+
+      <section class="card panel transaction-panel" id="budget" aria-labelledby="allocations-heading" tabindex="-1">
+        <header class="transaction-header">
+          <div class="panel-header">
+            <h2 id="allocations-heading">Budget allocations</h2>
+            <p id="allocation-period"></p>
+          </div>
+        </header>
+        <p class="feedback" id="budget-feedback" role="status" hidden></p>
+        <div class="table-scroll" role="region" aria-label="Budget allocations table" tabindex="0">
+          <table class="data-table budget-table" aria-label="Budget allocations">
+            <thead><tr><th scope="col">Category</th><th scope="col" class="number-cell">Allocated</th>
+              <th scope="col" class="number-cell">Actual</th><th scope="col" class="number-cell">Remaining</th>
+              <th scope="col">Utilisation</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="budget-rows"></tbody>
+          </table>
+        </div>
+        <p class="panel-note" id="budget-threshold"></p>
+      </section>
+
+      <section class="card panel transaction-panel" id="transactions" aria-labelledby="transactions-heading" tabindex="-1">
+        <header class="transaction-header">
+          <div class="panel-header">
+            <h2 id="transactions-heading">Transactions</h2>
+            <p>Add, import, and review fictional records.</p>
+          </div>
+          <div class="toolbar">
+            <button class="button" id="open-import" type="button">Import CSV</button>
+            <button class="button primary" id="add-transaction" type="button">Add transaction</button>
+          </div>
+        </header>
+
+        <form class="filters" id="transaction-filters">
+          <label>Search description<input name="search" type="search" placeholder="Search transactions" maxlength="160"></label>
+          <label>Month<input name="month" type="month"></label>
+          <label>Type
+            <select name="type"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option><option value="savings_transfer">Savings transfer</option></select>
+          </label>
+          <label>Category
+            <select name="category">
+              <option value="">All categories</option><option>Food</option><option>Travel</option><option>Education</option>
+              <option>Shopping</option><option>Entertainment</option><option>Other</option><option>Savings</option>
+              <option value="unresolved">Unresolved</option>
+            </select>
+          </label>
+          <label>Sort by
+            <select name="sort"><option value="date_desc">Newest first</option><option value="date_asc">Oldest first</option>
+              <option value="amount_desc">Highest amount</option><option value="amount_asc">Lowest amount</option></select>
+          </label>
+          <button class="button" id="clear-filters" type="reset">Clear</button>
+        </form>
+
+        <p class="feedback" id="transaction-feedback" role="status" hidden></p>
+        <div class="table-scroll" role="region" aria-label="Transaction table" tabindex="0">
+          <table class="data-table" aria-label="Transactions">
+            <thead><tr><th scope="col">Description</th><th scope="col">Date</th><th scope="col">Type</th>
+              <th scope="col">Category</th><th scope="col" class="number-cell">Amount</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="transaction-rows"><tr><td colspan="6" class="table-state">Loading transactions…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="panel-note" id="transaction-count" role="status"></p>
+      </section>
+
+      <section class="card panel transaction-panel" id="reports" aria-labelledby="reports-title" tabindex="-1">
+        <header class="panel-header">
+          <h2 id="reports-title">Monthly reports</h2>
+          <p>Review the recorded month and generate a PDF for the case study.</p>
+        </header>
+        <form class="report-controls" id="report-form">
+          <label for="report-month">Reporting month
+            <input id="report-month" type="month" min="0001-01" max="9999-12" placeholder="YYYY-MM" required>
+          </label>
+          <label class="report-ai-option"><input id="report-include-ai" type="checkbox" disabled> Include Gemini observations</label>
+          <button class="button primary" id="report-generate" type="submit" disabled>Generate PDF</button>
+        </form>
+        <p class="panel-note" id="report-ai-note"></p>
+        <p class="feedback" id="report-status" role="status" hidden></p>
+        <div id="report-snapshot" hidden>
+          <dl class="report-totals" id="report-totals" aria-label="Report summary figures"></dl>
+          <div class="feedback month-review" id="report-review" hidden></div>
+        </div>
+        <p class="panel-note">For financial education. This report does not provide professional financial advice.</p>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="report-dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+    <div class="transaction-header">
+      <h2 id="report-dialog-title">PDF preview</h2>
+      <div class="toolbar">
+        <a class="button primary dashboard-link" id="report-download" download>Download PDF</a>
+        <form method="dialog"><button class="button" type="submit">Close preview</button></form>
+      </div>
+    </div>
+    <p id="report-preview-message"></p>
+    <iframe id="report-frame" title="Monthly financial PDF"></iframe>
+    <p class="panel-note">If the preview does not display on this device, use Download PDF to open the report in a PDF reader.</p>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <h2 id="settings-title">Settings</h2>
+    <p>This local workspace is configured through environment variables.</p>
+    <form method="dialog"><button class="close-button">Close</button></form>
+  </dialog>
+
+  <dialog class="transaction-dialog" id="budget-dialog" aria-labelledby="budget-dialog-title">
+    <h2 id="budget-dialog-title"></h2>
+    <p id="budget-dialog-month"></p>
+    <form id="budget-form">
+      <div class="form-fields">
+        <label class="wide">Allocation (INR)<input name="amount" inputmode="decimal" placeholder="1500.00" autocomplete="off" required></label>
+      </div>
+      <div id="budget-form-error" class="feedback" role="alert" hidden></div>
+      <div class="toolbar dialog-actions">
+        <button class="button" value="cancel" formmethod="dialog" type="submit" formnovalidate>Cancel</button>
+        <button class="button primary" id="save-allocation" type="submit">Save allocation</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="transaction-dialog" id="budget-delete-dialog" aria-labelledby="budget-delete-title">
+    <h2 id="budget-delete-title">Delete allocation?</h2>
+    <p id="budget-delete-description"></p>
+    <div id="budget-delete-error" class="feedback" role="alert" hidden></div>
+    <form class="toolbar dialog-actions" id="budget-delete-form">
+      <button class="button" value="cancel" formmethod="dialog" type="submit" autofocus>Cancel</button>
+      <button class="button danger" id="confirm-delete-allocation" type="submit">Delete allocation</button>
+    </form>
+  </dialog>
+
+  <template id="transaction-fields">
+    <div class="form-fields">
+      <label class="wide">Description<input name="description" maxlength="160" autocomplete="off"></label>
+      <label>Date<input name="transaction_date" placeholder="YYYY-MM-DD" maxlength="10" autocomplete="off"></label>
+      <label>Amount (INR)<input name="amount" inputmode="decimal" placeholder="800.00" autocomplete="off"></label>
+      <label>Type<select name="transaction_type">
+        <option value="">Select type</option><option value="income">Income</option><option value="expense">Expense</option><option value="savings_transfer">Savings transfer</option>
+      </select></label>
+      <label>Category<select name="category">
+        <option value="">Automatic</option><option value="__unresolved__">Unresolved</option>
+        <option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Other</option><option>Savings</option>
+      </select></label>
+      <label class="wide">Notes <span class="optional">(optional)</span><textarea name="notes" rows="2" maxlength="500"></textarea></label>
+    </div>
+  </template>
+
+  <dialog class="transaction-dialog" id="record-dialog" aria-labelledby="record-title">
+    <h2 id="record-title">Add transaction</h2>
+    <p>Automatic categorisation uses the description and transaction type.</p>
+    <form id="record-form">
+      <div id="record-fields"></div>
+      <div class="category-suggestion" id="category-suggestion" hidden>
+        <button class="button" id="request-category" type="button">Suggest category</button>
+        <p class="panel-note">Gemini receives only the fictional description when rules cannot classify it.</p>
+        <p class="feedback" id="category-feedback" role="status" hidden></p>
+        <div class="toolbar" id="category-actions" hidden>
+          <button class="button primary" id="accept-category" type="button">Use suggested category</button>
+          <button class="button" id="reject-category" type="button">Reject suggestion</button>
+        </div>
+      </div>
+      <div id="record-error" class="feedback" role="alert" hidden></div>
+      <label class="confirm-duplicate" id="confirm-duplicate" hidden><input name="confirm_duplicate" type="checkbox"> Keep both transactions and save</label>
+      <div class="toolbar dialog-actions">
+        <button class="button" value="cancel" formmethod="dialog" type="submit">Cancel</button>
+        <button class="button primary" id="save-record" type="submit">Save transaction</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="transaction-dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete transaction?</h2>
+    <p id="delete-description"></p>
+    <div id="delete-error" class="feedback" role="alert" hidden></div>
+    <form class="toolbar dialog-actions" id="delete-form">
+      <button class="button" value="cancel" formmethod="dialog" type="submit" autofocus>Cancel</button>
+      <button class="button danger" id="delete-record" type="submit">Delete transaction</button>
+    </form>
+  </dialog>
+
+  <dialog class="import-dialog" id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Import transactions</h2>
+    <p>Choose a fictional CSV exported from Google Sheets. Review the rows before saving them.</p>
+    <form id="csv-form" class="csv-upload">
+      <label>CSV file<input type="file" id="csv-file" accept=".csv,text/csv" required></label>
+      <button class="button primary" id="preview-file" type="submit">Preview CSV</button>
+    </form>
+    <div id="import-feedback" class="feedback" role="status" hidden></div>
+    <section id="import-review" aria-labelledby="preview-title" hidden>
+      <div class="transaction-header preview-header">
+        <div class="panel-header"><h3 id="preview-title">Import preview</h3><p id="preview-summary"></p></div>
+        <button class="button" id="exclude-invalid" type="button">Exclude invalid rows</button>
+      </div>
+      <div class="table-scroll" role="region" aria-label="CSV preview table" tabindex="0">
+        <table class="data-table preview-table" aria-label="CSV preview">
+          <thead><tr><th scope="col">Include</th><th scope="col">CSV line</th><th scope="col">Transaction</th>
+            <th scope="col">Review</th><th scope="col">Actions</th></tr></thead>
+          <tbody id="preview-rows"></tbody>
+        </table>
+      </div>
+      <p class="panel-note" id="review-instruction">Selected rows with warnings will be kept if you confirm the import. Uncheck a row to exclude it.</p>
+    </section>
+    <div class="toolbar dialog-actions">
+      <button class="button" id="close-import" type="button">Close</button>
+      <button class="button primary" id="commit-import" type="button" disabled>Confirm import</button>
+    </div>
+  </dialog>
+
+  <dialog class="transaction-dialog" id="import-edit-dialog" aria-labelledby="import-edit-title">
+    <h2 id="import-edit-title">Edit CSV row</h2>
+    <p>Apply your changes to recheck the row before importing.</p>
+    <form id="import-edit-form">
+      <div id="import-edit-fields"></div>
+      <div class="toolbar dialog-actions">
+        <button class="button" value="cancel" formmethod="dialog" type="submit">Cancel</button>
+        <button class="button primary" type="submit">Apply row edits</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

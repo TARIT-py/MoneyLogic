@@ -1,0 +1,6 @@
+transaction_date,description,amount,transaction_type,category,notes
+2026-12-01,Bus pass,450,expense,Travel,Complete row
+2026-12-02,Grocery purchase,,expense,Food,Missing amount
+2026-12-03,,350,expense,Other,Missing description
+,Notebook,75,expense,Education,Missing transaction date
+2026-12-05,Meal reimbursement,180,income,Other,Complete row

@@ -1,0 +1,6 @@
+transaction_date,description,amount,transaction_type,category,notes
+2026-12-15,Fictional equipment purchase,62990,expense,Shopping,Higher than the review threshold
+2026-12-16,Campus reimbursement,8750,income,Other,Fictional allowance
+2026-12-17,Combined grocery and metro purchase,1350,expense,,Multiple categories matched
+2026-12-18,Event centre payment,4800,expense,,No rules matched
+2026-12-19,Fictional savings transfer,51000,savings_transfer,Savings,Large transfers are excluded from the expense rule

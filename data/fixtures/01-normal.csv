@@ -1,0 +1,7 @@
+transaction_date,description,amount,transaction_type,category,notes
+2026-12-01,College allowance,15000,income,Other,Fictional monthly allowance
+2026-12-02,Grocery shopping,800.50,expense,,Food rule
+2026-12-03,Metro commute,150,expense,Travel,Campus commute
+2026-12-04,Textbook,900,expense,,Education rule
+2026-12-05,Clothing for presentation,1100,expense,,Shopping rule
+2026-12-06,Savings transfer,2000,savings_transfer,Savings,Fictional savings contribution

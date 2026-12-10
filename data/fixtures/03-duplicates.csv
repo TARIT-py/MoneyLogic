@@ -1,0 +1,5 @@
+transaction_date,description,amount,transaction_type,category,notes
+2026-12-11,Metro fare,90,expense,Travel,First entry
+2026-12-11,METRO  fare,90.00,expense,Travel,Potential duplicate with different case and spacing
+2026-12-11,Metro fare,110,expense,Travel,Different amount
+2026-12-12,Metro fare,90,expense,Travel,Different date
